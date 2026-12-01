@@ -1,0 +1,287 @@
+{
+  "status": "PASS",
+  "seed": 20261201483,
+  "independent_of_author_code": true,
+  "arithmetic": "Fraction for exhaustive cube/walk laws; float64 logs; mpmath 280+ digits for extreme cases",
+  "counts": {
+    "mass": 9444,
+    "marginal_rows": 9444,
+    "marginal_columns": 9444,
+    "MI_nonnegative": 9444,
+    "MI_le_entropy": 9444,
+    "Pinsker_correct_direction": 9444,
+    "residual_KL": 9444,
+    "minimum_information": 9444,
+    "entropy_delta_lower": 9444,
+    "maximal_coupling_overlap": 9444,
+    "layer_cake_identity": 9130,
+    "layer_smallset": 9130,
+    "layer_interpolation": 9130,
+    "abstract_information_bound": 9130,
+    "Fano_identity_estimator": 9436,
+    "finite_entropy_continuity": 9436,
+    "pointwise_minimum": 9430,
+    "every_input_smallset": 2560,
+    "tensor_LSI": 160,
+    "semigroup_square": 160,
+    "self_adjoint": 160,
+    "direct_hypercontractivity": 160,
+    "half_time_identity": 160,
+    "hypercontractive_norm_derivative": 160,
+    "high_precision_main": 144,
+    "pointwise_KL": 243,
+    "scalar_energy": 2000,
+    "varying_law_actual_bound": 7,
+    "AND_lower": 5,
+    "AND_upper": 5,
+    "AND_main": 5,
+    "walk_entropy_lower": 64,
+    "rho_zero": 16,
+    "walk_main": 48,
+    "walk_ratio": 48,
+    "rho_one": 16,
+    "random_map_main_original_exponent": 250,
+    "TV_data_processing": 250,
+    "KL_data_processing": 250
+  },
+  "case_counts": {
+    "exhaustive_partition_maps": 8280,
+    "asymmetric_stationary_couplings": 600
+  },
+  "total_checks": 166133,
+  "maximum_positive_scaled_gaps": {
+    "mass": 1.1102230246251565e-15,
+    "marginal_rows": 8.881784197001252e-16,
+    "marginal_columns": 8.881784197001252e-16,
+    "MI_nonnegative": 1.2584524809033938e-16,
+    "MI_le_entropy": 2.220446049250313e-16,
+    "Pinsker_correct_direction": 1.2584524809033938e-16,
+    "residual_KL": 1.665334536937734e-16,
+    "minimum_information": 2.1386085391007665e-16,
+    "entropy_delta_lower": 2.0777794901414874e-15,
+    "maximal_coupling_overlap": 1.2212453270876722e-15,
+    "layer_cake_identity": 4.440892098500626e-16,
+    "layer_smallset": 6.162975822039155e-33,
+    "layer_interpolation": 0.0,
+    "abstract_information_bound": 1.1102230246251565e-16,
+    "Fano_identity_estimator": 2.220446049250313e-16,
+    "finite_entropy_continuity": 2.9739413010627705e-16,
+    "pointwise_minimum": 8.881784197001252e-16,
+    "every_input_smallset": 1.1102230246251565e-16,
+    "tensor_LSI": 0.0,
+    "semigroup_square": 6.661338147750939e-16,
+    "self_adjoint": 2.7755575615628914e-17,
+    "direct_hypercontractivity": 0.0,
+    "half_time_identity": 6.661338147750939e-16,
+    "hypercontractive_norm_derivative": 0.0,
+    "high_precision_main": 0.0,
+    "pointwise_KL": 0.0,
+    "scalar_energy": 0.0,
+    "varying_law_actual_bound": 0.0,
+    "AND_lower": 0.0,
+    "AND_upper": 0.0,
+    "AND_main": 0.0,
+    "walk_entropy_lower": 0.0,
+    "rho_zero": 2.220446049250313e-16,
+    "walk_main": 0.0,
+    "walk_ratio": 0.0,
+    "rho_one": 7.211882034895449e-17,
+    "random_map_main_original_exponent": 1.1102230246251565e-16,
+    "TV_data_processing": 0.0,
+    "KL_data_processing": 0.0
+  },
+  "adversarial_records": {
+    "maximum_coupling_asymmetry": 0.29091487561076246,
+    "rare_diagonal": [
+      {
+        "k": 4,
+        "delta": "0.437499046325684",
+        "H": "3.33492386685859",
+        "I_over_H": "1",
+        "purported_bound_violated": false
+      },
+      {
+        "k": 8,
+        "delta": "0.234375",
+        "H": "5.921947605736",
+        "I_over_H": "1",
+        "purported_bound_violated": true
+      },
+      {
+        "k": 16,
+        "delta": "0.12109375",
+        "H": "11.3241465476656",
+        "I_over_H": "1",
+        "purported_bound_violated": true
+      },
+      {
+        "k": 32,
+        "delta": "0.0615234375",
+        "H": "22.319770576373",
+        "I_over_H": "1",
+        "purported_bound_violated": true
+      },
+      {
+        "k": 64,
+        "delta": "0.031005859375",
+        "H": "44.4419043929045",
+        "I_over_H": "1",
+        "purported_bound_violated": true
+      },
+      {
+        "k": 1024,
+        "delta": "0.00195217132568359",
+        "H": "709.790457994327",
+        "I_over_H": "1",
+        "purported_bound_violated": true
+      },
+      {
+        "k": 65536,
+        "delta": "3.05173452943563e-5",
+        "H": "45426.0938096606",
+        "I_over_H": "1",
+        "purported_bound_violated": true
+      }
+    ],
+    "varying_finite_law": [
+      {
+        "k": 4,
+        "delta": "0.218749523162842",
+        "I_over_H": "0.426540358801957",
+        "uniform_binary_exponent_fails": false
+      },
+      {
+        "k": 8,
+        "delta": "0.1171875",
+        "I_over_H": "0.478660035211043",
+        "uniform_binary_exponent_fails": false
+      },
+      {
+        "k": 16,
+        "delta": "0.060546875",
+        "I_over_H": "0.494339409416167",
+        "uniform_binary_exponent_fails": false
+      },
+      {
+        "k": 32,
+        "delta": "0.03076171875",
+        "I_over_H": "0.498554063943436",
+        "uniform_binary_exponent_fails": false
+      },
+      {
+        "k": 64,
+        "delta": "0.0155029296875",
+        "I_over_H": "0.4996356748846",
+        "uniform_binary_exponent_fails": false
+      },
+      {
+        "k": 1024,
+        "delta": "0.000976085662841797",
+        "I_over_H": "0.499998569801923",
+        "uniform_binary_exponent_fails": false
+      },
+      {
+        "k": 65536,
+        "delta": "1.52586726471782e-5",
+        "I_over_H": "0.499999999650755",
+        "uniform_binary_exponent_fails": true
+      }
+    ],
+    "fixed_countable_law_maps": [
+      {
+        "k": 2,
+        "coordinates": 8,
+        "TV_upper_bound": "0.124023422598839",
+        "output_entropy": "2.03017305766395",
+        "I_over_H": "0.436197471958934"
+      },
+      {
+        "k": 3,
+        "coordinates": 27,
+        "TV_upper_bound": "0.0058587392171224",
+        "output_entropy": "2.13472732695863",
+        "I_over_H": "0.497146318383584"
+      },
+      {
+        "k": 4,
+        "coordinates": 64,
+        "TV_upper_bound": "6.10351271461695e-5",
+        "output_entropy": "2.77349588429632",
+        "I_over_H": "0.499977119307381"
+      },
+      {
+        "k": 5,
+        "coordinates": 125,
+        "TV_upper_bound": "1.49011611849659e-7",
+        "output_entropy": "3.46573911363568",
+        "I_over_H": "0.499999955296558"
+      },
+      {
+        "k": 6,
+        "coordinates": 216,
+        "TV_upper_bound": "8.73114913701835e-11",
+        "output_entropy": "4.15888308593858",
+        "I_over_H": "0.499999999978172"
+      },
+      {
+        "k": 7,
+        "coordinates": 343,
+        "TV_upper_bound": "1.24344978758018e-14",
+        "output_entropy": "4.8520302639201",
+        "I_over_H": "0.499999999999997"
+      },
+      {
+        "k": 8,
+        "coordinates": 512,
+        "TV_upper_bound": "4.33680868994202e-19",
+        "output_entropy": "5.54517744447956",
+        "I_over_H": "0.5"
+      }
+    ],
+    "AND": [
+      {
+        "n": 4,
+        "I_over_H": "0.090230272153152",
+        "ratio_to_leading_term": "0.487505126929472",
+        "linear_coefficient_required": "2.84294765184085"
+      },
+      {
+        "n": 16,
+        "I_over_H": "0.00455852529720779",
+        "ratio_to_leading_term": "0.777528162957618",
+        "linear_coefficient_required": "14926.4242233724"
+      },
+      {
+        "n": 64,
+        "I_over_H": "5.55009878340437e-9",
+        "ratio_to_leading_term": "0.940268375623542",
+        "linear_coefficient_required": "5.07305513966838e+18"
+      },
+      {
+        "n": 256,
+        "I_over_H": "5.97264318274005e-33",
+        "ratio_to_leading_term": "0.984816044197158",
+        "linear_coefficient_required": "3.33527797824221e+76"
+      },
+      {
+        "n": 1024,
+        "I_over_H": "6.73291358923565e-129",
+        "ratio_to_leading_term": "0.99618798932191",
+        "linear_coefficient_required": "5.23787212900051e+307"
+      }
+    ],
+    "worst_random_map": {
+      "I_over_claimed_bound": 0.8841318409822491,
+      "mu": [
+        1.7183757227755672e-07,
+        0.9999998281624276
+      ],
+      "n": 2,
+      "rho": 0.005843145622225013,
+      "delta": 6.833337664926099e-07,
+      "I": 5.641060899003154e-06,
+      "H": 5.697005291014736e-06
+    }
+  },
+  "scope": "Finite tests do not prove the theorem. Expected failures concern stronger statements only."
+}

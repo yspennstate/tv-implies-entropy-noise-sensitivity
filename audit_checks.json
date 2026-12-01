@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "precision": "120 decimal digits, increased to 2n for AND_n",
+  "direct_operator_cases": 300,
+  "checks": {
+    "direct_hypercontractivity": 300,
+    "direct_product_LSI": 300,
+    "direct_semigroup_smallset": 300,
+    "high_precision_main": 144,
+    "AND_delta_formula": 8,
+    "AND_main": 8,
+    "AND_information_lower": 8,
+    "AND_information_upper": 8,
+    "pointwise_KL_negative": 101,
+    "pointwise_KL_positive": 102
+  },
+  "maximum_positive_gaps": {
+    "direct_hypercontractivity": 0,
+    "direct_product_LSI": 0,
+    "direct_semigroup_smallset": 0,
+    "high_precision_main": 0,
+    "AND_delta_formula": 0,
+    "AND_main": 0,
+    "AND_information_lower": 0,
+    "AND_information_upper": 0,
+    "pointwise_KL_negative": 0,
+    "pointwise_KL_positive": 0
+  },
+  "AND_family": [
+    {
+      "n": 4,
+      "delta": "0.03173828125",
+      "I_over_H": "0.090230272153152",
+      "ratio_to_asymptotic": "0.487505126929472",
+      "I_over_H_delta": "2.84294765184085"
+    },
+    {
+      "n": 8,
+      "delta": "0.000751614570617676",
+      "I_over_H": "0.0363974241499704",
+      "ratio_to_asymptotic": "0.621516290242918",
+      "I_over_H_delta": "48.4256500243989"
+    },
+    {
+      "n": 16,
+      "delta": "3.0539968776111e-7",
+      "I_over_H": "0.00455852529720779",
+      "ratio_to_asymptotic": "0.777528162957618",
+      "I_over_H_delta": "14926.4242233724"
+    },
+    {
+      "n": 32,
+      "delta": "4.67766974540379e-14",
+      "I_over_H": "5.18929932071492e-5",
+      "ratio_to_asymptotic": "0.883121111244846",
+      "I_over_H_delta": "1109377019.57558"
+    },
+    {
+      "n": 64,
+      "delta": "1.094034783893e-27",
+      "I_over_H": "5.55009878340437e-9",
+      "ratio_to_asymptotic": "0.940268375623542",
+      "I_over_H_delta": "5.07305513966838e+18"
+    },
+    {
+      "n": 128,
+      "delta": "5.9845605419033e-55",
+      "I_over_H": "5.77633685064949e-17",
+      "ratio_to_asymptotic": "0.969801320174687",
+      "I_over_H_delta": "9.65206519376678e+37"
+    },
+    {
+      "n": 256,
+      "delta": "1.79074824398529e-109",
+      "I_over_H": "5.97264318274005e-33",
+      "ratio_to_asymptotic": "0.984816044197158",
+      "I_over_H_delta": "3.33527797824221e+76"
+    },
+    {
+      "n": 512,
+      "delta": "1.60338963666821e-218",
+      "I_over_H": "6.23987390588001e-65",
+      "ratio_to_asymptotic": "0.9923866898078",
+      "I_over_H_delta": "3.89167658514138e+153"
+    }
+  ],
+  "independence": "Separate implementation by the same authoring process; no external reviewer."
+}

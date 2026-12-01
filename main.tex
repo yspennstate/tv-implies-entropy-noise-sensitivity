@@ -1,0 +1,392 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={Total-variation noise sensitivity implies entropy noise sensitivity},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Quantitative mutual-information bound from total-variation distance under finite-alphabet resampling and random walks on groups}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\Law}{\mathcal{L}}
+
+\title{Total-variation noise sensitivity implies entropy noise sensitivity}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{60G50, 60B15, 94A17}
+\keywords{Noise sensitivity, random walks on groups, Shannon entropy, total variation, hypercontractivity, logarithmic Sobolev inequality}
+
+\begin{document}
+
+\begin{abstract}
+Let $U$ be drawn from the product distribution $\mu^{\otimes n}$ of a fixed finite probability law $\mu$ with smallest positive atom $m$, and let $V$ be obtained from $U$ by independently resampling each coordinate with probability $\rho \in (0, 1)$. For any finite-valued map $f$, let $X = f(U)$ and $Y = f(V)$ with common law $p$, Shannon entropy $H(p)$, mutual information $I(X; Y)$, and total-variation distance $\delta = \TV(\Law(X, Y), p \otimes p)$ from independence (all logarithms natural). We prove the dimension-free bound $I(X; Y) \le \delta + H(p) \delta^{\alpha_\rho}$ with $\alpha_\rho = (1 - (1 - \rho)^{m/2})/2 > 0$. Applied to the endpoint of a random walk on an infinite group generated as a semigroup by the finite support of $\mu$, this proves that total-variation noise sensitivity implies entropy noise sensitivity without requiring homogeneous entropy, answering a question of Benjamini and Brieussel.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $G$ be an infinite group, and let $\mu$ be a fixed finitely supported probability measure on $G$ whose support generates $G$ as a semigroup. Given independent increments $s_1, \dots, s_n \sim \mu$, let $X_n = s_1 \cdots s_n$ be the time-$n$ endpoint of the random walk, with distribution $\mu^{*n}$. For a noise parameter $\rho \in (0, 1)$, form a $\rho$-resampled endpoint $Y_n^\rho$ by independently replacing each increment $s_i$ with a fresh $\mu$-sample with probability $\rho$. Following Benjamini and Brieussel~\cite{BB2023}, the walk is \emph{total-variation noise sensitive} if
+\[
+\delta_n := \TV\bigl(\Law(X_n, Y_n^\rho),\, \mu^{*n} \otimes \mu^{*n}\bigr) \longrightarrow 0 \qquad (n \to \infty)
+\]
+for every fixed $\rho \in (0, 1)$, and \emph{entropy noise sensitive} if $H(Y_n^\rho \mid X_n) / H(X_n) \to 1$ for every fixed $\rho \in (0, 1)$.
+
+Benjamini and Brieussel~\cite[Section~8, item~4]{BB2023} asked whether total-variation noise sensitivity always implies entropy noise sensitivity in this finite-support setting. In~\cite[Proposition~3.2]{BB2023}, they proved the implication under a homogeneous-entropy hypothesis (requiring sets of small probability to contribute a uniformly small fraction of the total entropy), and in~\cite[Theorem~4.1]{BB2023} they showed that total-variation noise sensitivity implies the Liouville property. Subsequent work of Tanaka~\cite{Tanaka2025} established total-variation noise sensitivity on affine Weyl groups, and Brieussel and Tanaka~\cite{BT2025} characterized it for aperiodic finite-second-moment walks on virtually abelian groups.
+
+Here we establish the implication unconditionally for every finitely supported increment law generating an infinite group, removing the homogeneous-entropy assumption altogether. In fact, the result follows from a general dimension-free inequality valid for arbitrary functions of finite-alphabet product spaces under independent coordinate resampling.
+
+Throughout, for probability laws $P, Q$ on a finite set, we use natural logarithms and set
+\[
+\TV(P, Q) = \frac{1}{2} \sum_z |P(z) - Q(z)|, \qquad D(P \Vert Q) = \sum_{z : P(z) > 0} P(z) \log \frac{P(z)}{Q(z)},
+\]
+with $H(p) = -\sum_x p(x) \log p(x)$ ($0 \log 0 = 0$) and $I(X; Y) = D(\Law(X, Y) \Vert P_X \otimes P_Y) = H(Y) - H(Y \mid X)$.
+
+\begin{theorem}[Dimension-free mutual-information bound]\label{thm:finite}
+Let $\mu$ be a probability law on a finite set $\Omega$ with smallest positive atom $m = \min_{\mu(a) > 0} \mu(a)$, and fix $\rho \in (0, 1)$. Let $U \sim \mu^{\otimes n}$, obtain $V$ by independently resampling each coordinate with probability $\rho$, and for any finite-valued map $f$ on $\Omega^n$ set $X = f(U)$, $Y = f(V)$, with common marginal law $p$ and $\delta = \TV(\Law(X, Y), p \otimes p)$. Then
+\begin{equation}\label{eq:finite}
+I(X; Y) \le \delta + H(p)\,\delta^{\alpha_\rho}, \qquad \alpha_\rho = \frac{1 - (1 - \rho)^{m/2}}{2} > 0.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Random walks on groups]\label{cor:walk}
+Let $\mu$ be a finitely supported probability law generating an infinite group $G$ as a semigroup, with smallest positive atom $m$, and let $H_n = H(X_n)$ and $\delta_n = \TV(\Law(X_n, Y_n^\rho), \mu^{*n} \otimes \mu^{*n})$. Then for every $\rho \in (0, 1)$ and every $n \ge 1$,
+\begin{equation}\label{eq:walkratio}
+0 \le 1 - \frac{H(Y_n^\rho \mid X_n)}{H_n} \le \delta_n^{\alpha_\rho} + \frac{\delta_n}{H(\mu)}.
+\end{equation}
+In particular, $\delta_n \to 0$ implies $H(Y_n^\rho \mid X_n)/H_n \to 1$ at the same $\rho$, so total-variation noise sensitivity implies entropy noise sensitivity without homogeneous entropy.
+\end{corollary}
+
+Intuitively, why can a tiny total-variation discrepancy $\delta$ fail to bound $I(X; Y) / H(X)$ for arbitrary couplings, yet succeed for product resampling? For an arbitrary equal-marginal coupling, one can couple $X = Y$ on a rare event of mass $\varepsilon \to 0$ spread uniformly across $2^{1/\varepsilon^2}$ outcomes, making $\delta \approx 2\varepsilon \to 0$ while keeping $I/H = 1$ (Proposition~\ref{prop:counter}). Under product resampling, however, classical hypercontractivity on $\Omega^n$ prevents a rare event $A$ from simultaneously occurring for both $U$ and $V$ with probability larger than $p(A)^{b_\rho}$ for a fixed exponent $b_\rho > 1$. Combining this simultaneous small-set bound with the symmetric upper bound $\log(P(x, y)/(p(x)p(y))) \le \min(J(x), J(y))$ on the positive residual $(P - Q)_+$ controls the information tail via a layer-cake integral without ever needing homogeneous entropy.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_exponent_alpha_surface.pdf}
+\caption{The proved exponent $\alpha_\rho = (1 - (1 - \rho)^{m/2})/2$. (a) Contour map over $0.001 \le \rho \le 0.999$ and $0.001 \le m \le 1/2$. (b) Slices at three fixed minimum atoms $m$. For every fixed $m > 0$ and $\rho \in (0, 1)$, $\alpha_\rho$ is strictly positive and independent of $n$.}
+\label{fig:alpha}
+\end{figure}
+
+Figure~\ref{fig:alpha} plots $\alpha_\rho$ across $(m, \rho)$. Section~\ref{sec:smallset} proves the abstract information bound from a simultaneous small-set bound. Section~\ref{sec:hc} gives a concise self-contained proof of the finite-space logarithmic Sobolev inequality and hypercontractive small-set bound (following Gross~\cite{Gross1975}). Section~\ref{sec:proofs} proves Theorem~\ref{thm:finite}, Corollary~\ref{cor:walk}, and a normalization lemma for vanishing entropy. Section~\ref{sec:limits} gives exact counterexamples showing why arbitrary couplings fail and why no linear bound $I/H \le C \delta$ holds even on the uniform binary cube. Section~\ref{sec:audit} records exact finite enumerations and open questions.
+
+\section{An information bound from a simultaneous small-set bound}\label{sec:smallset}
+
+The following proposition isolates the information-theoretic step from hypercontractivity.
+
+\begin{proposition}[Small-set to relative-entropy bound]\label{prop:small}
+Let $P$ be a joint probability law on $S \times S$ (for a finite set $S$) with equal marginals $p$, and set $Q = p \otimes p$ and $\delta = \TV(P, Q)$. Suppose there exists $b > 1$ such that
+\begin{equation}\label{eq:ss}
+P(A \times A) \le p(A)^b \qquad \text{for every } A \subseteq S.
+\end{equation}
+Then
+\begin{equation}\label{eq:mainabstract}
+D(P \Vert Q) \le \delta + H(p)\,\delta^{1 - 1/b}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Discard any $x \in S$ with $p(x) = 0$; on the remaining support, $Q(x, y) = p(x) p(y) > 0$. Define $\phi(z) = z \log z - z + 1$ for $z > 0$ and $\phi(0) = 1$, so that $D(P \Vert Q) = \sum_{x, y} Q(x, y) \phi(P(x, y)/Q(x, y))$. For $z \ge 1$, the elementary bound $\log z \le z - 1$ implies $\phi(z) \le (z - 1)\log z$, whereas for $0 \le z \le 1$, $z \log z \le 0$ gives $\phi(z) \le 1 - z$. Splitting the sum over $\{P > Q\}$ and $\{P \le Q\}$ and using $\sum_{P \le Q} (Q - P) = \delta$ gives
+\begin{equation}\label{eq:residual}
+D(P \Vert Q) \le \delta + \sum_{x, y} R(x, y) \log \frac{P(x, y)}{Q(x, y)},
+\end{equation}
+where $R(x, y) = (P(x, y) - Q(x, y))_+ = \max\{P(x, y) - Q(x, y), 0\}$ satisfies $\sum_{x, y} R(x, y) = \delta$ and $0 \le R \le P$.
+
+Because $P$ has both marginals equal to $p$, we have $P(x, y) \le \min\{p(x), p(y)\}$, whence
+\begin{equation}\label{eq:minimum}
+\log \frac{P(x, y)}{p(x) p(y)} \le \log \frac{\min\{p(x), p(y)\}}{p(x) p(y)} = -\log \max\{p(x), p(y)\} = \min\{J(x), J(y)\}
+\end{equation}
+whenever $P(x, y) > Q(x, y)$, where $J(x) = -\log p(x) \ge 0$ is the information content. Setting $A_t = \{x \in S : J(x) > t\}$ and $u(t) = p(A_t)$, the layer-cake identity $\min\{J(x), J(y)\} = \int_0^\infty \mathbf{1}_{A_t \times A_t}(x, y)\,dt$ yields
+\begin{equation}\label{eq:layer}
+\sum_{x, y} R(x, y) \min\{J(x), J(y)\} = \int_0^\infty R(A_t \times A_t)\,dt \le \int_0^\infty \min\{\delta,\, u(t)^b\}\,dt,
+\end{equation}
+since $R(A_t \times A_t) \le \sum R = \delta$ and $R(A_t \times A_t) \le P(A_t \times A_t) \le p(A_t)^b = u(t)^b$ by~\eqref{eq:ss}.
+
+If $\delta = 0$, both sides of~\eqref{eq:mainabstract} vanish. For $\delta > 0$ and every $u \in [0, 1]$, we have the pointwise interpolation inequality
+\begin{equation}\label{eq:interp}
+\min\{\delta,\, u^b\} \le \delta^{1 - 1/b} u,
+\end{equation}
+since $u \le \delta^{1/b}$ gives $u^b = u^{b-1} u \le \delta^{1 - 1/b} u$, while $u \ge \delta^{1/b}$ gives $\delta = \delta^{1 - 1/b} \delta^{1/b} \le \delta^{1 - 1/b} u$. Integrating~\eqref{eq:interp} over $t \ge 0$ and noting that $\int_0^\infty u(t)\,dt = \E_p[J] = H(p)$ combines with~\eqref{eq:residual}--\eqref{eq:layer} to establish~\eqref{eq:mainabstract}.
+\end{proof}
+
+Retaining the minimum $\min\{J(x), J(y)\}$ in~\eqref{eq:minimum} is essential: replacing it by a single marginal $J(x)$ would collapse $A_t \times A_t$ to $A_t \times S$ and lose the simultaneous small-set gain $b > 1$.
+
+\section{Self-contained hypercontractive small-set bound}\label{sec:hc}
+
+Discard zero atoms of $\mu$ so that $\mu(a) > 0$ for all $a \in \Omega$, with $m = \min_{a \in \Omega} \mu(a) > 0$, and set $\nu = \mu^{\otimes n}$. For real functions on $\Omega^n$, write $\|g\|_r = (\E_\nu |g|^r)^{1/r}$ ($r \ge 1$), $\|g\|_\infty = \max |g|$, and $\langle g, h \rangle = \E_\nu(gh)$. For a probability law $\lambda$ and nonnegative $F$, set $\Ent_\lambda(F) = \E_\lambda(F \log F) - (\E_\lambda F)\log(\E_\lambda F)$. Let $E_i$ average coordinate $i$ with respect to $\mu$ while holding all other coordinates fixed, and define the resampling generator, semigroup, and Dirichlet form by
+\[
+L = \sum_{i=1}^n (E_i - \mathrm{Id}), \qquad T_t = e^{tL} = \prod_{i=1}^n \bigl(e^{-t}\mathrm{Id} + (1 - e^{-t}) E_i\bigr), \qquad \mathcal{E}(g, h) = -\E_\nu(g L h).
+\]
+Each $T_t$ is self-adjoint on $L^2(\nu)$ and resamples each coordinate independently with probability $1 - e^{-t}$.
+
+\begin{lemma}[Product logarithmic Sobolev inequality]\label{lem:lsi}
+For every $g : \Omega^n \to \R$,
+\begin{equation}\label{eq:lsi}
+\Ent_\nu(g^2) \le C\,\mathcal{E}(g, g), \qquad C = \frac{4}{m}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $n = 1$, assume $g \not\equiv 0$ and scale so that $\E_\mu g^2 = 1$. Since $\log z \le z - 1$,
+\[
+\Ent_\mu(g^2) = \E_\mu(g^2 \log g^2) \le \E_\mu(g^4) - 1 = \Var_\mu(g^2).
+\]
+For independent $a, a' \sim \mu$,
+\[
+\Var_\mu(g^2) = \frac{1}{2} \E\bigl[(g(a) - g(a'))^2 (g(a) + g(a'))^2\bigr] \le 4 \|g\|_\infty^2 \Var_\mu(g) \le \frac{4}{m} \Var_\mu(g),
+\]
+because $m g(a)^2 \le \mu(a) g(a)^2 \le \E_\mu g^2 = 1$ implies $\|g\|_\infty^2 \le 1/m$. By homogeneity, $\Ent_\mu(g^2) \le (4/m)\Var_\mu(g)$ holds for all $g$.
+
+For general $n$, entropy subadditivity gives $\Ent_\nu(F) \le \sum_{i=1}^n \E_\nu \Ent_i(F)$ for all $F \ge 0$ (by induction from the exact block decomposition $\Ent_{A \times B}(F) = \E_B \Ent_A(F) + \Ent_B(\E_A F)$ and convexity of $F \mapsto \Ent_B(F)$, which follows from the log-sum inequality). Applying the one-coordinate bound conditionally to each coordinate and summing using $\mathcal{E}(g, g) = \sum_{i=1}^n \E_\nu \Var_i(g)$ yields~\eqref{eq:lsi}.
+\end{proof}
+
+\begin{lemma}[Hypercontractivity]\label{lem:hc}
+For $r > 1$, $t \ge 0$, and $q = 1 + (r - 1) e^{4t/C}$, every $f : \Omega^n \to \R$ satisfies $\|T_t f\|_q \le \|f\|_r$.
+\end{lemma}
+
+\begin{proof}
+By positivity ($|T_t f| \le T_t |f|$) and adding $\varepsilon \downarrow 0$, it suffices to take $f > 0$. Put $h_s = T_s f > 0$ and $q(s) = 1 + (r - 1) e^{4s/C}$, so $q'(s) = 4(q(s) - 1)/C$. Differentiating $\log \|h_s\|_{q(s)} = q(s)^{-1} \log \E_\nu h_s^{q(s)}$ gives
+\[
+\frac{d}{ds} \log \|h_s\|_{q(s)} = \frac{q'}{q^2} \frac{\Ent_\nu(h_s^q)}{\E_\nu h_s^q} - \frac{\mathcal{E}(h_s^{q-1}, h_s)}{\E_\nu h_s^q}.
+\]
+For all $a, b > 0$ and $q > 1$, Cauchy--Schwarz applied to $a^{q/2} - b^{q/2} = \frac{q}{2} \int_b^a v^{q/2 - 1}\,dv$ yields
+\[
+(a^{q/2} - b^{q/2})^2 \le \frac{q^2}{4(q - 1)} (a - b)(a^{q-1} - b^{q-1}).
+\]
+Averaging this inequality over coordinate pairs with the nonnegative weights of $\mathcal{E}$ and applying Lemma~\ref{lem:lsi} to $h_s^{q/2}$ gives
+\[
+\Ent_\nu(h_s^q) \le C\,\mathcal{E}(h_s^{q/2}, h_s^{q/2}) \le \frac{C q^2}{4(q - 1)} \mathcal{E}(h_s^{q-1}, h_s).
+\]
+Substituting $q' = 4(q - 1)/C$ shows that $\frac{d}{ds} \log \|h_s\|_{q(s)} \le 0$ for all $s \ge 0$, proving the lemma.
+\end{proof}
+
+\begin{lemma}[Product simultaneous small-set bound]\label{lem:ss}
+Let $U \sim \nu = \mu^{\otimes n}$ and form $V$ by independently resampling each coordinate with probability $\rho \in (0, 1)$. Set
+\begin{equation}\label{eq:palpha}
+p_\rho = 1 + (1 - \rho)^{m/2} \in (1, 2), \qquad b_\rho = \frac{2}{p_\rho} > 1.
+\end{equation}
+Then every subset $A \subseteq \Omega^n$ satisfies $\Pp(U \in A,\, V \in A) \le \nu(A)^{b_\rho}$.
+\end{lemma}
+
+\begin{proof}
+Choose $t = -\frac{1}{2} \log(1 - \rho) > 0$, so $1 - e^{-2t} = \rho$ and the conditional law of $V$ given $U$ is $T_{2t}$. By self-adjointness and the semigroup property,
+\[
+\Pp(U \in A,\, V \in A) = \langle \mathbf{1}_A, T_{2t} \mathbf{1}_A \rangle = \|T_t \mathbf{1}_A\|_2^2.
+\]
+With $C = 4/m$ and $r = p_\rho$, we have $1 + (p_\rho - 1) e^{4t/C} = 1 + (1 - \rho)^{m/2} (1 - \rho)^{-m/2} = 2$. Lemma~\ref{lem:hc} therefore gives $\|T_t \mathbf{1}_A\|_2^2 \le \|\mathbf{1}_A\|_{p_\rho}^2 = \nu(A)^{2/p_\rho} = \nu(A)^{b_\rho}$.
+\end{proof}
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+For any subset $B$ of the finite image $S = f(\Omega^n)$, applying Lemma~\ref{lem:ss} to the preimage $A = f^{-1}(B)$ gives
+\[
+\Pp(X \in B,\, Y \in B) = \Pp(U \in A,\, V \in A) \le \nu(A)^{b_\rho} = p(B)^{b_\rho}.
+\]
+Proposition~\ref{prop:small} applies directly to $P = \Law(X, Y)$ with exponent $b = b_\rho$, and $1 - 1/b_\rho = 1 - p_\rho / 2 = (1 - (1 - \rho)^{m/2})/2 = \alpha_\rho$, yielding~\eqref{eq:finite}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:walk}]
+Apply Theorem~\ref{thm:finite} to the group multiplication map $f(s_1, \dots, s_n) = s_1 \cdots s_n$. First note that $H(\mu) > 0$: if $\mu$ were concentrated on a single element $s$, then because $\{s\}$ generates $G$ as a semigroup, $s^{-1} = s^k$ for some integer $k \ge 0$, making $s^{k+1}$ the identity and $G$ finite cyclic, contradicting that $G$ is infinite. Next, because right translation in $G$ is a bijection and $s_1$ is independent of $(s_2, \dots, s_n)$,
+\[
+H_n = H(s_1 \cdots s_n) \ge H(s_1 \cdots s_n \mid s_2, \dots, s_n) = H(s_1) = H(\mu) > 0.
+\]
+Dividing~\eqref{eq:finite} by $H_n$ and using $I(X_n; Y_n^\rho) = H_n - H(Y_n^\rho \mid X_n) \ge 0$ gives~\eqref{eq:walkratio}.
+\end{proof}
+
+No symmetry, laziness, aperiodicity, or volume-growth hypothesis on $\mu$ is needed. For general finite maps where $H(p)$ is not bounded below by a fixed positive constant, one can still normalize Theorem~\ref{thm:finite} via the following elementary lower bound on $H(p)$ in terms of $\delta$.
+
+\begin{lemma}[Entropy lower bound from total variation]\label{lem:smallH}
+For any equal-marginal finite coupling with marginal $p$ and $\delta = \TV(P, p \otimes p)$, we have $H(p) \ge h(\delta/2)$, where $h(v) = -v \log v - (1 - v) \log(1 - v)$ is binary entropy.
+\end{lemma}
+
+\begin{proof}
+Let $p_* = \max_x p(x)$. For any two laws $r, p$ on $S$, $\min(r(y), p(y)) \ge r(y) p(y)$ implies $\TV(r, p) \le 1 - \sum_y r(y) p(y)$. Averaging $r = P(\cdot \mid X = x)$ over $x \sim p$ yields
+\[
+\delta \le 1 - \sum_y p(y)^2 \le 1 - p_*^2 = (1 - p_*)(1 + p_*) \le 2(1 - p_*).
+\]
+If $p_* \ge 1/2$, grouping all atoms other than a mode gives $H(p) \ge h(1 - p_*) \ge h(\delta/2)$ by monotonicity of $h$ on $[0, 1/2]$. If $p_* < 1/2$, then $H(p) \ge -\log p_* > \log 2 \ge h(\delta/2)$.
+\end{proof}
+
+Consequently, whenever $H(p) > 0$ and $\delta > 0$, Theorem~\ref{thm:finite} gives $I(X; Y)/H(p) \le \delta^{\alpha_\rho} + \delta / h(\delta/2)$, which vanishes as $\delta \to 0$ uniformly over all finite maps $f$ and all $n$.
+
+\section{Limitations: arbitrary couplings and nonlinear scaling}\label{sec:limits}
+
+Two explicit constructions demonstrate that both the resampling small-set hypothesis and a sublinear power $\delta^\gamma$ ($\gamma < 1$) are structurally unavoidable.
+
+\begin{proposition}[Failure for arbitrary equal-marginal couplings]\label{prop:counter}
+There exists a sequence of equal-marginal finite couplings with marginals $p_k$, mutual information $I_k$, and total-variation distance $\delta_k$ from independence such that $\delta_k \to 0$, $H(p_k) \to \infty$, and $I_k / H(p_k) = 1$ for all $k$.
+\end{proposition}
+
+\begin{proof}
+For $k \ge 2$, let $\varepsilon_k = 1/k$ and $M_k = 2^{k^2}$, and define $p_k(0) = 1 - \varepsilon_k$ and $p_k(i) = \varepsilon_k / M_k$ for $1 \le i \le M_k$. Take the diagonal coupling $X_k = Y_k \sim p_k$. Then
+\begin{align*}
+H(p_k) &= h(\varepsilon_k) + \varepsilon_k \log M_k \longrightarrow \infty, \qquad I_k = H(p_k), \\
+\delta_k &= 1 - \sum_{i=0}^{M_k} p_k(i)^2 = 2\varepsilon_k - \varepsilon_k^2\left(1 + \frac{1}{M_k}\right) \longrightarrow 0.
+\end{align*}
+Here $A_k = \{1, \dots, M_k\}$ has $P(A_k \times A_k) = \varepsilon_k$, violating $P(A_k \times A_k) \le p_k(A_k)^b = \varepsilon_k^b$ for every fixed $b > 1$.
+\end{proof}
+
+Even under actual product resampling on the uniform binary cube, no linear bound $I/H \le C \delta$ can hold with a dimension-free constant.
+
+\begin{proposition}[Failure of linear scaling on binary resampling]\label{prop:and}
+Let $U$ be uniform on $\{0, 1\}^n$, let $V$ be its $\rho = 1/2$ resampled copy, and let $f(U) = \prod_{i=1}^n U_i$ be the $\mathrm{AND}$ function. Setting $\beta = \log_2(8/3) \in (1, 2)$ and $\gamma = (\beta - 1)/\beta \approx 0.2933$,
+\[
+\frac{I(f(U); f(V))}{H(f(U))} \sim (2 - \beta)\, 2^{-\gamma}\, \delta_n^\gamma \qquad (n \to \infty).
+\]
+In particular, no dimension-free inequality $I/H \le C \delta^{\gamma'}$ with $\gamma' > \gamma$ (nor any linear bound $I/H \le C \delta$) holds for all finite maps.
+\end{proposition}
+
+\begin{proof}
+Set $\varepsilon = 2^{-n}$ and $q = (3/8)^n = \varepsilon^\beta$. The joint law of $(f(U), f(V))$ on $\{(0,0), (0,1), (1,0), (1,1)\}$ is $(1 - 2\varepsilon + q,\, \varepsilon - q,\, \varepsilon - q,\, q)$, so $\delta_n = 2(q - \varepsilon^2) \sim 2q$. The nonnegative relative-entropy contribution $Q \phi(P/Q)$ at $(1, 1)$ gives
+\[
+I \ge q \log\!\left(\frac{q}{\varepsilon^2}\right) - q + \varepsilon^2.
+\]
+For the upper bound, the terms $(0, 1)$ and $(1, 0)$ satisfy $P < Q$ and contribute nonpositively to $\sum P \log(P/Q)$, while at $(0, 0)$ (for $n \ge 2$), $\log(1 + x) \le x$ and $P(0, 0) \le 1$ bound the contribution by $(q - \varepsilon^2)/(1 - \varepsilon)^2 \le 2q$. Thus $I \le q \log(q/\varepsilon^2) + 2q$. Because $\log(q/\varepsilon^2) = (2 - \beta) n \log 2 \to \infty$, we obtain $I \sim (2 - \beta) n (\log 2) q$ and $H(f(U)) = h(\varepsilon) \sim n (\log 2) \varepsilon$, whence $I/H \sim (2 - \beta) q/\varepsilon = (2 - \beta) q^\gamma \sim (2 - \beta) 2^{-\gamma} \delta_n^\gamma$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_mutual_info_vs_tv_bound.pdf}
+\caption{Exact finite-map evaluations at $\mu = (1/2, 1/2)$ and $\rho = 1/2$ ($\alpha_\rho \approx 0.07955$). (a) All 4139 nonconstant maps on $\{0, 1\}^3$ up to output relabeling: filled points show $I/H$ and open points show the upper bound $\delta/H + \delta^{\alpha_\rho}$. (b) Exact $\mathrm{AND}_n$ maps for $n \in \{4, 8, 16, 32, 64\}$ (evaluated to 120 decimal digits), illustrating the sublinear scaling of Proposition~\ref{prop:and}.}
+\label{fig:information}
+\end{figure}
+
+\section{Exact finite computations and open questions}\label{sec:audit}
+
+To illustrate the intermediate stages of Proposition~\ref{prop:small}, define the nonnegative components $D_+ = \sum_{P > Q} Q \phi(P/Q)$, $D_- = \sum_{P \le Q} Q \phi(P/Q)$ (so $D(P \Vert Q) = D_+ + D_-$), and the intermediate chain
+\begin{equation}\label{eq:ladder}
+D(P \Vert Q) \le \delta + \ell \le \delta + \eta \le \delta + \tau \le \delta + H(p)\,\delta^{\alpha_\rho},
+\end{equation}
+where $\ell = \sum_{P > Q} R \log(P/Q)$, $\eta = \sum_{x, y} R(x, y) \min\{J(x), J(y)\}$, and $\tau = \int_0^\infty \min\{\delta, u(t)^{b_\rho}\}\,dt$. Figure~\ref{fig:information} displays exact evaluations across all 4139 nonconstant partitions of $\{0, 1\}^3$ and the $\mathrm{AND}_n$ family, while Figure~\ref{fig:residual} plots the ladder~\eqref{eq:ladder} and the exact single-coordinate resampling weights $\pi^\rho(a, b) = (1 - \rho)\mu(a)\mathbf{1}_{\{a=b\}} + \rho \mu(a)\mu(b)$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_residual_kl_and_resampling.pdf}
+\caption{(a) Exact evaluation (120 digits) of the five-stage chain~\eqref{eq:ladder} divided by $H(p)$ for $f(u) = u_1 + u_2 + u_3$ on binary inputs with $m \in \{1/10, 1/2\}$ and $\rho = 1/2$. (b) Single-coordinate resampling weights $\pi^\rho(a, b)$ at a minimum-mass atom $m$ for $\rho = 1/2$.}
+\label{fig:residual}
+\end{figure}
+
+Three standalone Python scripts (\texttt{explore.py}, \texttt{audit.py}, and \texttt{independent\_audit.py}) evaluate finite distributions directly without Monte Carlo sampling: \texttt{explore.py} runs 81557 checks across rational convolutions on $\Z$ and the infinite dihedral group ($n \le 12$), all 4140 partitions and 256 events of $\{0, 1\}^3$, and arbitrary symmetric couplings; \texttt{audit.py} runs 1279 high-precision checks (120 decimal digits) including $\mathrm{AND}_n$ through $n = 512$; and \texttt{independent\_audit.py} independently reconstructs product laws by refresh-mask enumeration across 166133 checks (up to 280 decimal digits and $\mathrm{AND}_n$ through $n = 1024$).
+
+Several questions remain open:
+\begin{enumerate}
+\item \emph{Optimal exponent.} Whether $\alpha_\rho = (1 - (1 - \rho)^{m/2})/2$ can be improved toward the $\mathrm{AND}_n$ upper barrier $\gamma = (\log_2(8/3) - 1)/\log_2(8/3)$ (at $m = \rho = 1/2$) by sharper finite-alphabet log-Sobolev constants or direct information-theoretic arguments remains open.
+\item \emph{Infinite support.} If $\mu$ has infinitely many atoms tending to zero, $\pi^\rho(a, a) = (1 - \rho)\mu(a) + \rho \mu(a)^2$ cannot satisfy $\pi^\rho(a, a) \le \mu(a)^b$ for any fixed $b > 1$ across all atoms. Determining whether total-variation noise sensitivity implies entropy noise sensitivity for infinite-support finite-entropy laws on groups remains open.
+\item \emph{Liouville characterization and nonhomogeneous entropy.} The converse question of whether the Liouville property characterizes noise sensitivity~\cite{BB2023} and the existence of walks with nonhomogeneous entropy remain open.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the prior work of Benjamini and Brieussel~\cite{BB2023} on noise sensitivity of random walks on groups and on Gross's classical logarithmic Sobolev and hypercontractivity framework~\cite{Gross1975}. It also notes subsequent developments on affine Weyl and virtually abelian groups by Tanaka~\cite{Tanaka2025} and Brieussel and Tanaka~\cite{BT2025}, explicitly distinguishing those prior results from the dimension-free mutual-information bound, the unconditional finite-support implication without homogeneous entropy, and the $\mathrm{AND}_n$ nonlinear scaling barrier established here. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/tv-implies-entropy-noise-sensitivity}
+archive the LaTeX source files, vector figures, verification outputs, and all three Python verification scripts (\texttt{explore.py}, \texttt{audit.py}, and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{BB2023,Gross1975,Tanaka2025,BT2025}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including the arbitrary-coupling diagonal counterexample and the binary $\mathrm{AND}_n$ barrier), exact-arithmetic Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and overly broad claims (such as infinite-support extensions, linear scaling $I/H \le C \delta$, or sharpness of $\alpha_\rho$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational arithmetic (tolerance $0$) and arbitrary-precision decimal arithmetic (120 to 280 decimal digits, relative tolerance $10^{-13}$) across 81557 cases (including all 4140 partitions of $\{0, 1\}^3$ and convolutions on $\Z$ and the infinite dihedral group up to $n = 12$), 1279 high-precision cases (including $\mathrm{AND}_n$ through $n = 512$), and 166133 independent refresh-mask cases (through $n = 1024$), re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper and where each symbol is first introduced.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$\Omega, \mu, m, \nu$ & Finite alphabet, increment law, minimum positive atom, product law $\mu^{\otimes n}$ & Sections~\ref{sec:intro}, \ref{sec:hc} \\
+$U, V, \rho, f, S$ & Input word, $\rho$-resampled word, refresh probability, map, image $f(\Omega^n)$ & Theorem~\ref{thm:finite} \\
+$X, Y, p, P, Q, \delta$ & Outputs $f(U), f(V)$, marginal $p$, joint law $P$, $p \otimes p$, $\TV(P, Q)$ & Theorem~\ref{thm:finite} \\
+$H, D, I, h(v)$ & Shannon entropy, relative entropy, mutual information, binary entropy & Sections~\ref{sec:intro}, \ref{sec:proofs} \\
+$G, X_n, Y_n^\rho, H_n, \delta_n$ & Infinite group, time-$n$ walk endpoints, endpoint entropy, joint TV & Section~\ref{sec:intro} \\
+$\phi(z), R, J, A_t, u(t)$ & $z\log z - z + 1$, $(P - Q)_+$, $-\log p$, $\{J > t\}$, $p(A_t)$ & Proposition~\ref{prop:small} \\
+$b, b_\rho, p_\rho, \alpha_\rho$ & Small-set exponents $b_\rho = 2/p_\rho$, $p_\rho = 1 + (1 - \rho)^{m/2}$, $(1 - (1-\rho)^{m/2})/2$ & Sections~\ref{sec:smallset}--\ref{sec:hc} \\
+$\Ent_\lambda, E_i, L, T_t, \mathcal{E}, C$ & Entropy functional, coordinate average, generator, semigroup, Dirichlet form, $4/m$ & Section~\ref{sec:hc} \\
+$\beta, \gamma, \varepsilon, q$ & $\log_2(8/3)$, $(\beta - 1)/\beta$, $2^{-n}$, $(3/8)^n$ in $\mathrm{AND}_n$ barrier & Proposition~\ref{prop:and} \\
+$D_+, D_-, \ell, \eta, \tau, \pi^\rho$ & Residual KL components, ladder bounds, one-coordinate joint law & Section~\ref{sec:audit} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{BB2023}
+I. Benjamini and J. Brieussel,
+\emph{Noise sensitivity of random walks on groups},
+ALEA Lat. Am. J. Probab. Math. Stat. 20 (2023), 1139--1164, doi:10.30757/ALEA.v20-42.
+
+\bibitem{BT2025}
+J. Brieussel and R. Tanaka,
+\emph{Noise sensitivity on virtually abelian groups},
+arXiv:2512.08151, 2025.
+
+\bibitem{Gross1975}
+L. Gross,
+\emph{Logarithmic Sobolev inequalities},
+Amer. J. Math. 97 (1975), 1061--1083, doi:10.2307/2373688.
+
+\bibitem{Tanaka2025}
+R. Tanaka,
+\emph{Noise sensitivity on affine Weyl groups},
+Combin. Probab. Comput. 34 (2025), 754--779, doi:10.1017/S0963548325100126.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
