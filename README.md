@@ -1,6 +1,6 @@
 # Total-variation noise sensitivity implies entropy noise sensitivity
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 For any fixed finite probability law $\mu$ with smallest positive atom $m$, any $n \ge 1$, any refresh probability $\rho \in (0, 1)$, and any finite-valued map $f$ on $\Omega^n$, let $X = f(U)$ and $Y = f(V)$ where $U \sim \mu^{\otimes n}$ and $V$ resamples each coordinate independently with probability $\rho$. We prove the dimension-free inequality
