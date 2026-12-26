@@ -10,7 +10,7 @@ $$I(X; Y) \le \delta + H(p)\,\delta^{\alpha_\rho}, \qquad \alpha_\rho = \frac{1 
 where $p$ is the common law of $X$ and $Y$ and $\delta = d_{\mathrm{TV}}(\mathcal{L}(X, Y), p \otimes p)$. Applied to the endpoint of a random walk on an infinite group generated as a semigroup by $\operatorname{supp}(\mu)$, this proves unconditionally that total-variation noise sensitivity implies entropy noise sensitivity without requiring homogeneous entropy (answering Benjamini and Brieussel, ALEA 2023, Section 8, item 4).
 
 ## Repository Contents
-- `main.tex` / `main.pdf` — Complete manuscript with self-contained proofs, vector figures, symbol table, and provenance-backed AI disclosure.
+- `main.tex` / [`main.pdf`](main.pdf) — Complete manuscript with self-contained proofs, vector figures, symbol table, and provenance-backed AI disclosure.
 - `figures/` — Vector PDF figures (`fig1_exponent_alpha_surface.pdf`, `fig2_mutual_info_vs_tv_bound.pdf`, `fig3_residual_kl_and_resampling.pdf`).
 - `explore.py` — Exact rational convolutions on $\mathbb{Z}$ and the infinite dihedral group plus all 4140 cube partitions.
 - `audit.py` — 120-digit arbitrary-precision verification of $\mathrm{AND}_n$ through $n = 512$ and residual KL bounds.
